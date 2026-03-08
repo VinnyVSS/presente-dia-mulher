@@ -1,0 +1,37 @@
+﻿<div class="surpresa-container">
+
+  <!-- corações animados -->
+  <div class="floating-hearts">
+    <span *ngFor="let heart of hearts"
+      [style.left.%]="heart.left"
+      [style.animationDuration.s]="heart.duration"
+      [style.fontSize.px]="heart.size"
+      [style.animationDelay.s]="heart.delay"
+    >
+      ❤
+    </span>
+  </div>
+
+  <div class="heart-main">❤️</div>
+
+  <p class="resultado">O RESULTADO É...</p>
+
+  <h1>
+    A resposta certa <br>
+    <span>sempre foi você</span> ❤️
+  </h1>
+
+  <p class="texto">
+    Não importa a pergunta... <br>
+    Você é a resposta mais bonita de todas.
+  </p>
+
+  <p class="frase">
+    Te amo mais do que palavras conseguem dizer. 💞
+  </p>
+
+  <button routerLink="/mensagem" class="btn-mensagem">
+    Ver mensagem
+  </button>
+
+</div>

@@ -1,12 +1,35 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, ElementRef, ViewChild, signal } from '@angular/core';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: false,
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
 export class App {
+  @ViewChild('globalMusic') globalMusic?: ElementRef<HTMLAudioElement>;
+  isMusicPlaying = false;
+
   protected readonly title = signal('presente-dia-mulher');
+
+  async toggleGlobalMusic() {
+    const audio = this.globalMusic?.nativeElement;
+    if (!audio) {
+      return;
+    }
+
+    if (audio.paused) {
+      audio.volume = 0.35;
+      try {
+        await audio.play();
+        this.isMusicPlaying = true;
+      } catch {
+        this.isMusicPlaying = false;
+      }
+      return;
+    }
+
+    audio.pause();
+    this.isMusicPlaying = false;
+  }
 }

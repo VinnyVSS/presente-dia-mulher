@@ -1,0 +1,48 @@
+﻿<div class="quiz-container">
+
+  <!-- corações flutuando -->
+  <div class="floating-hearts">
+
+  <span
+    *ngFor="let heart of hearts"
+    [style.left.%]="heart.left"
+    [style.animationDuration.s]="heart.duration"
+    [style.fontSize.px]="heart.size"
+    [style.animationDelay.s]="heart.delay"
+  >
+    ❤
+  </span>
+
+</div>
+  <!-- progresso -->
+  <div class="progress-wrapper">
+
+    <div class="progress-top">
+      <span>Pergunta {{perguntaAtual + 1}} de 7</span>
+      <span>{{ progresso() | number:'1.0-0' }}%</span>
+    </div>
+
+    <div class="progress-bar">
+      <div class="progress" [style.width.%]="progresso()"></div>
+    </div>
+
+  </div>
+
+  <div class="heart-main">❤️</div>
+
+  <h1>
+    {{ perguntas[perguntaAtual].texto }}
+  </h1>
+
+  <div class="opcoes">
+
+    <button
+      *ngFor="let opcao of perguntas[perguntaAtual].opcoes"
+      (click)="responder()"
+    >
+      {{opcao}}
+    </button>
+
+  </div>
+
+</div>

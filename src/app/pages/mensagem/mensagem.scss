@@ -1,0 +1,238 @@
+﻿.mensagem-container {
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px 14px;
+  text-align: center;
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at center, #3b0012, #120006);
+  overflow: hidden;
+  position: relative;
+}
+
+.mensagem-card {
+  position: relative;
+  z-index: 2;
+  width: min(680px, 100%);
+  padding: 20px 10px;
+}
+
+.icon {
+  font-size: 36px;
+  margin-bottom: 8px;
+  color: #ff4d88;
+}
+
+.subtitle {
+  letter-spacing: 4px;
+  font-size: 12px;
+  opacity: 0.62;
+  margin: 0 0 10px;
+}
+
+h1 {
+  font-size: clamp(32px, 6vw, 56px);
+  margin: 0 0 14px;
+  line-height: 1.08;
+}
+
+h1 span {
+  color: #ff4d88;
+  font-style: italic;
+}
+
+.texto {
+  opacity: 0.84;
+  margin: 0 0 12px;
+  font-size: clamp(16px, 2.8vw, 28px);
+  line-height: 1.35;
+}
+
+.frase {
+  opacity: 0.62;
+  font-style: italic;
+  margin: 0 0 28px;
+  font-size: clamp(14px, 2.3vw, 22px);
+  line-height: 1.4;
+}
+
+.desafio {
+  margin: 0 auto 22px;
+  max-width: 520px;
+}
+
+.desafio-texto {
+  opacity: 0.9;
+  margin: 0 0 12px;
+  font-size: clamp(15px, 2.2vw, 22px);
+}
+
+.opcoes-serie {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.opcoes-serie button {
+  font-size: clamp(13px, 1.8vw, 16px);
+  line-height: 1.2;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #fff;
+  border-radius: 999px;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease;
+  min-height: 44px;
+}
+
+.opcoes-serie button:hover {
+  transform: translateY(-2px) scale(1.08);
+}
+
+.opcoes-serie button.is-wrong {
+  animation: shake 0.3s linear;
+  filter: grayscale(0.2) brightness(0.9);
+}
+
+.opcoes-serie button.is-correct {
+  filter: drop-shadow(0 0 10px rgba(255, 77, 136, 0.8));
+  transform: scale(1.05);
+  border-color: #ff4d88;
+  background: rgba(255, 77, 136, 0.2);
+}
+
+.desafio-pergunta {
+  margin: 0 0 12px;
+  opacity: 0.82;
+}
+
+.feedback {
+  min-height: 22px;
+  margin: 0;
+  opacity: 0.8;
+  font-size: 14px;
+}
+
+.feedback.success {
+  color: #ff86b0;
+}
+
+.btn {
+  background: #ff4d88;
+  border: none;
+  padding: 14px 34px;
+  border-radius: 999px;
+  font-size: clamp(18px, 2.4vw, 30px);
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(255, 77, 136, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  min-height: 52px;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btn.unlocked:hover {
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 0 26px rgba(255, 77, 136, 0.62);
+}
+
+.hearts-bottom {
+  margin-top: 18px;
+  opacity: 0.45;
+  letter-spacing: 8px;
+  font-size: 15px;
+}
+
+.floating-hearts span {
+  position: absolute;
+  bottom: -20px;
+  color: #ff4d88;
+  opacity: 0.6;
+  animation: float linear infinite;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  60% {
+    transform: translateY(-60vh) translateX(20px);
+  }
+
+  100% {
+    transform: translateY(-120vh) translateX(-20px);
+    opacity: 0;
+  }
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+  75% { transform: translateX(-3px); }
+  100% { transform: translateX(0); }
+}
+
+@media (max-width: 768px) {
+  .mensagem-card {
+    padding: 10px 4px;
+  }
+
+  .subtitle {
+    letter-spacing: 2px;
+    font-size: 11px;
+  }
+
+  .frase {
+    margin-bottom: 20px;
+  }
+
+  .opcoes-serie {
+    gap: 14px;
+  }
+
+  .btn {
+    width: 100%;
+    max-width: 340px;
+    padding: 13px 20px;
+  }
+
+  .hearts-bottom {
+    letter-spacing: 5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .mensagem-container {
+    padding: 16px 10px;
+  }
+
+  .desafio-texto {
+    font-size: 14px;
+  }
+
+  .feedback {
+    font-size: 13px;
+  }
+
+  .btn {
+    font-size: 17px;
+  }
+}

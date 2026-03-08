@@ -1,0 +1,26 @@
+﻿<div class="container">
+  <div class="floating-hearts">
+    <span
+      *ngFor="let heart of hearts"
+      [style.left.%]="heart.left"
+      [style.animationDuration.s]="heart.duration"
+      [style.fontSize.px]="heart.size"
+      [style.animationDelay.s]="heart.delay"
+    >
+      &#10084;
+    </span>
+  </div>
+
+  <div class="heart-main">&#10084;&#65039;</div>
+
+  <p class="subtitle">UMA LEMBRANCA PARA KALLEN LANARA</p>
+
+  <h1>
+    Tenho um pequeno <br />
+    <span>jogo para voce</span>
+  </h1>
+
+  <p class="description">Preparei algo com muito carinho... &#10084;&#65039;</p>
+
+  <button routerLink="/pergunta" class="btn">Comecar &#10084;&#65039;</button>
+</div>

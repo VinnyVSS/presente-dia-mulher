@@ -1,0 +1,129 @@
+﻿<div class="surpresa-container">
+
+  <!-- corações flutuando -->
+  <div class="floating-hearts">
+    <span *ngFor="let heart of hearts"
+      [style.left.%]="heart.left"
+      [style.animationDuration.s]="heart.duration"
+      [style.fontSize.px]="heart.size"
+      [style.animationDelay.s]="heart.delay">
+      ❤
+    </span>
+  </div>
+
+  <p class="subtitle">NOSSO AMOR ATRAVES DO TEMPO</p>
+
+  <h1>
+    Uma historia que nem o tempo <span>pode separar</span>
+  </h1>
+
+  <!-- fotos polaroid -->
+
+  <div class="polaroid-grid">
+
+    <div class="polaroid">
+      <img src="/assets/foto1.jpeg">
+    </div>
+
+    <div class="polaroid">
+      <img src="/assets/foto2.jpeg">
+    </div>
+
+    <div class="polaroid">
+      <img src="/assets/foto3.jpeg">
+    </div>
+
+    <div class="polaroid">
+      <img src="/assets/foto4.jpeg">
+    </div>
+
+    <div class="polaroid">
+      <img src="/assets/foto5.jpeg">
+    </div>
+
+    <div class="polaroid">
+      <img src="/assets/foto6.jpeg">
+    </div>
+
+  </div>
+
+  <!-- texto surpresa -->
+
+  <div class="texto-surpresa">
+    <p>
+      Às vezes a vida nos leva por caminhos que a gente nunca imaginou seguir.
+      Entre tantos encontros passageiros e histórias que começam e terminam rápido,
+      você apareceu de um jeito inesperado… e mudou tudo.
+    </p>
+
+    <p class="citacao">
+      “Eu te encontrei em um lugar onde jamais imaginei encontrar alguém… e desde então
+      você se tornou meu lar.”
+      <span class="autor">— Claire Fraser</span>
+    </p>
+
+    <p>
+      Mesmo já tendo nos encontrado antes e estando sempre perto um do outro, eu
+      acredito que Deus soube escolher o momento certo para que nossas vidas realmente
+      se cruzassem. O momento certo para nos encontrarmos de verdade e começarmos a
+      caminhar juntos.
+    </p>
+
+    <p>
+      Com você eu entendi que algumas conexões simplesmente não são explicadas. Elas
+      acontecem, crescem e se tornam algo forte demais para qualquer distância, tempo
+      ou dificuldade.
+    </p>
+
+    <p class="citacao">
+      “A distância e o tempo não podem quebrar aquilo que duas almas decidiram unir.”
+      <span class="autor">— Claire Fraser</span>
+    </p>
+
+    <p>
+      Desde o momento em que você entrou na minha vida, tudo passou a fazer mais
+      sentido. Cada conversa, cada momento e cada memória construída ao seu lado se
+      tornou algo que eu guardo com carinho dentro de mim.
+    </p>
+
+    <p class="memorias-titulo">📸 Nossas Memórias</p>
+
+    <p>
+      Existem promessas que atravessam o tempo. Promessas que não pertencem apenas
+      a um momento, mas a uma história inteira.
+    </p>
+
+    <p class="citacao">
+      “Você é sangue do meu sangue, osso do meu osso. Eu te dou meu corpo para que
+      sejamos um só. Eu te dou meu espírito até que nossa vida termine.”
+      <span class="autor">— Jamie Fraser</span>
+    </p>
+
+    <p>
+      Essa fala é a que mais reflete o amor que eu sinto por você e pela mulher
+      incrível que você é. Eu quero que sejamos uma só carne até o fim das nossas
+      vidas. Eu te amo.
+    </p>
+
+    <p>
+      E no meio de tantas possibilidades, tantos caminhos e tantos tempos diferentes…
+      existe apenas uma certeza dentro de mim:
+    </p>
+
+    <p class="final">
+      “Talvez eu não consiga viajar no tempo como em Outlander… mas em qualquer tempo
+      eu escolheria você.”
+    </p>
+
+    <p class="assinatura">
+      Com amor,<br />
+      Vinicius ❤️
+    </p>
+
+    <button class="btn-reiniciar" routerLink="/inicio" type="button">
+      Reiniciar surpresa
+    </button>
+  </div>
+
+</div>
+

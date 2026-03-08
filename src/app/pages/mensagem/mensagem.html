@@ -1,0 +1,79 @@
+﻿<div class="mensagem-container">
+  <div class="floating-hearts" aria-hidden="true">
+    <span
+      *ngFor="let heart of hearts"
+      [style.left.%]="heart.left"
+      [style.animationDuration.s]="heart.duration"
+      [style.fontSize.px]="heart.size"
+      [style.animationDelay.s]="heart.delay"
+    >
+      ❤
+    </span>
+  </div>
+
+  <section class="mensagem-card">
+    <div class="icon">✨</div>
+    <p class="subtitle">UMA MENSAGEM PARA VOCE</p>
+
+    <h1>Hoje e um dia <span>especial</span></h1>
+
+    <p class="texto">
+      Sua forca, inteligencia e beleza merecem ser celebradas<br />
+      todos os dias.
+    </p>
+
+    <p class="frase">
+      Voce ilumina cada momento com o seu sorriso,<br />
+      e o mundo e mais bonito porque voce existe. ✨
+    </p>
+
+    <div class="desafio">
+      <p class="desafio-texto">
+        Antes de abrir essa surpresa... responda uma pergunta simples ❤️
+      </p>
+      <p class="desafio-pergunta">Qual serie voce ama mais que tudo?</p>
+
+      <div class="opcoes-serie">
+        <button
+          type="button"
+          (click)="verificar(1)"
+          [class.is-wrong]="selectedOption === 1 && !isUnlocked"
+          [class.is-correct]="selectedOption === 1 && isUnlocked"
+        >
+          Stranger Things
+        </button>
+
+        <button
+          type="button"
+          (click)="verificar(2)"
+          [class.is-correct]="selectedOption === 2 && isUnlocked"
+        >
+          Outlander
+        </button>
+
+        <button
+          type="button"
+          (click)="verificar(3)"
+          [class.is-wrong]="selectedOption === 3 && !isUnlocked"
+          [class.is-correct]="selectedOption === 3 && isUnlocked"
+        >
+          Game of Thrones
+        </button>
+      </div>
+
+      <p class="feedback" [class.success]="isUnlocked">{{ feedbackText }}</p>
+    </div>
+
+    <button
+      class="btn"
+      type="button"
+      [disabled]="!isUnlocked"
+      [class.unlocked]="isUnlocked"
+      (click)="abrirSurpresa()"
+    >
+      🎁 Abrir surpresa ❤️
+    </button>
+
+    <div class="hearts-bottom">❤ ❤ ❤ ❤ ❤</div>
+  </section>
+</div>
